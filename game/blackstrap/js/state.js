@@ -24,9 +24,14 @@ const fill = () => {
   }
   if (S.shop?.day !== S.day) stock(); return S
 }
-export const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ ...S, uid })) } catch { /* private window: play on without saving */ } }
+// Once a save is wiped or replaced the page reloads, and nothing may write the old game back on the way out.
+let shut = false
+export const save = () => { if (shut) return; try { localStorage.setItem(KEY, JSON.stringify({ ...S, uid })) } catch { /* private window: play on without saving */ } }
 export const load = () => { try { const o = JSON.parse(localStorage.getItem(KEY)); if (!o?.built) return null; uid = o.uid; S = o; if (S.t >= D.DAY) S.t = D.DAY - .1; return fill() } catch { return null } }
-export const wipe = () => { try { localStorage.removeItem(KEY) } catch { /* nothing saved */ } }
+export const wipe = () => { shut = true; try { localStorage.removeItem(KEY) } catch { /* nothing saved */ } }
+// A save as a file, to keep safe or carry to another computer. Reading one in replaces the game here; it answers whether the file was any good.
+export const pack = () => { save(); return JSON.stringify({ game: KEY, save: { ...S, uid } }) }
+export const unpack = text => { try { const o = JSON.parse(text), v = o?.save; if (o?.game !== KEY || !Array.isArray(v?.built) || !Array.isArray(v.guns) || !v.res || !Number.isFinite(v.day) || !Number.isFinite(v.uid)) return false; localStorage.setItem(KEY, JSON.stringify(v)); shut = true; return true } catch { return false } }
 
 // ---- grid packs
 export const PW = 10, SW = 10, SH = 10

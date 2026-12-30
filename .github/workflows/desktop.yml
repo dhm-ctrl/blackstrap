@@ -1,0 +1,60 @@
+# Builds the desktop installers. A tag such as v0.2.0 also puts them on a release; running it by hand only builds and tests.
+name: Desktop
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, app: dist/win-unpacked/Blackstrap.exe, out: '*.exe' }
+          - { os: macos-latest, app: dist/mac-arm64/Blackstrap.app/Contents/MacOS/Blackstrap, out: '*.dmg' }
+          - { os: ubuntu-latest, app: dist/linux-unpacked/blackstrap, out: '*.AppImage' }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: desktop
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - run: npm ci
+      - name: Take the version from the tag
+        if: github.ref_type == 'tag'
+        run: npm version "${GITHUB_REF_NAME#v}" --no-git-tag-version --allow-same-version
+      - run: npm run dist
+      - name: Play the built app
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then xvfb-run -a node test.js "$APP"; else node test.js "$APP"; fi
+        env:
+          APP: ${{ matrix.app }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Blackstrap-${{ runner.os }}
+          path: desktop/dist/${{ matrix.out }}
+          if-no-files-found: error
+          retention-days: 14
+  release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: out
+          merge-multiple: true
+      - run: gh release create "$GITHUB_REF_NAME" out/* --repo "$GITHUB_REPOSITORY" --verify-tag --title "Blackstrap ${GITHUB_REF_NAME#v}" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
