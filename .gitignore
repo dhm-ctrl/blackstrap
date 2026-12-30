@@ -1,0 +1,11 @@
+node_modules
+dist
+/out
+*.log
+.DS_Store
+.idea
+.vs
+bin
+obj
+*.user
+__pycache__/

@@ -1,0 +1,11 @@
+// Blackstrap: the town seen from above, for the plan and the build list.
+import { T, free } from './art.js'
+import { BUILD, W, H, TILE } from './data.js'
+import { buildingMesh } from './world.js'
+import { topScene, ren } from './main.js'
+const cam = new T.Camera(), LEAN = .5, tiny = new T.Scene(), memo = {}; cam.matrixAutoUpdate = false; tiny.add(new T.HemisphereLight('#fff4e4', '#a08070', 2.2)); { const l = new T.DirectionalLight('#fff', 2.6); l.position.set(-1, 2, 1.5); tiny.add(l) }
+// Looks straight down but leans, so walls still show. x stays x, and height moves things up the picture.
+const aim = (x, z, w, h) => { cam.projectionMatrix.set(2 / w, 0, 0, -2 * x / w, 0, 2 * LEAN / h, -2 / h, 2 * z / h, 0, -.004, -.004 * LEAN, 0, 0, 0, 0, 1); cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert() }
+const shoot = (scene, w, h, cv) => { const rt = new T.WebGLRenderTarget(w, h), old = ren.getClearColor(new T.Color()).clone(), a = ren.getClearAlpha(); ren.setRenderTarget(rt); ren.setClearColor(0, 0); ren.clear(); ren.render(scene, cam); const px = new Uint8Array(w * h * 4); ren.readRenderTargetPixels(rt, 0, 0, w, h, px); ren.setRenderTarget(null); ren.setClearColor(old, a); rt.dispose(); cv.width = w; cv.height = h; const g = cv.getContext('2d'), im = g.createImageData(w, h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y * w + x) * 4, j = ((h - 1 - y) * w + x) * 4; for (let k = 0; k < 3; k++) im.data[i + k] = Math.round((px[j + k] / 255) ** .4545 * 17) * 15; im.data[i + 3] = px[j + 3] > 100 ? 255 : 0 } g.putImageData(im, 0, 0); return cv }
+export function topDown(cv, tile, head) { const w = W * tile, h = H * tile + head, u = TILE / tile; topScene(s => { aim(0, -head * u / 2, w * u, h * u); shoot(s, w, h, cv) }) }
+export function thumb(t) { if (!memo[t]) { const b = BUILD[t], m = buildingMesh({ id: 5, t, x: 0, y: 0, lvl: 1, hp: 1 }); m.position.set(0, 0, 0); m.rotation.y = 0; tiny.add(m); m.updateMatrixWorld(true); const s = Math.max(b.w, b.h) * TILE * 1.12, tall = new T.Box3().setFromObject(m).max.y * LEAN, k = s + tall; aim(0, -tall / 2, k, k); memo[t] = shoot(tiny, 48, 48, document.createElement('canvas')); tiny.remove(m); free(m) } const c = document.createElement('canvas'); c.width = c.height = 48; c.getContext('2d').drawImage(memo[t], 0, 0); return c }

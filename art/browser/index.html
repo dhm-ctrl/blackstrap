@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f3b92f">
+<title>Frontier</title>
+<meta name="claude:search" content="Four concept designs for first-person frontier RPGs with looting, base building, tech trees and skill trees. Each has a 3D scene to look around, shoot in and loot, a base that grows in three stages, two trees to plan in, and a first prototype scope. A game pitch page for looter-shooter survival games.">
+<meta name="description" content="Four concept designs for a first-person frontier RPG.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f3b92f'/%3E%3Cpath d='M0 23L9 12L14 17L21 8L32 22V32H0Z' fill='%238e2c1b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bevan&family=Big+Shoulders+Display:wght@800&family=Barlow:wght@400;500;600;700&family=IM+Fell+DW+Pica&family=Unica+One&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"../office/three/three.module.min.js"}}</script>
+<style>
+:root{color-scheme:light;--bg:#f3b92f;--ink:#3a0d10;--deep:#3a0d10;--on:#ffeec2;--hi:#c2361c;--onhi:#fff;--card:#ffd566;--f:Bevan,Rockwell,serif;--fs:1}
+[data-g="1"]{--bg:#12466e;--ink:#fff;--deep:#f0c464;--on:#1c2b38;--hi:#f0c464;--onhi:#1c2b38;--card:#1c5a89;--f:"IM Fell DW Pica",Georgia,serif;--fs:1.12}
+[data-g="2"]{--bg:#fff;--ink:#17191e;--deep:#d8351c;--on:#fff;--hi:#d8351c;--onhi:#fff;--card:#eceae8;--f:"Big Shoulders Display",Impact,sans-serif;--fs:1.3}
+[data-g="3"]{--bg:#4a1646;--ink:#fff;--deep:#ff8f7a;--on:#34102f;--hi:#46e6d1;--onhi:#210a22;--card:#63245c;--f:"Unica One",Impact,sans-serif;--fs:1.25}
+[data-g="1"],[data-g="3"]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
+[hidden]{display:none!important}
+h1,h2,.gun b{font-family:var(--f);font-weight:400;line-height:1.02;text-wrap:balance}
+[data-g="2"] :is(h1,h2,.gun b){font-weight:800}
+h2{font-size:calc(clamp(1.75rem,3.4vw,2.6rem)*var(--fs));margin-bottom:.45em}
+h3{font-size:1.1rem;font-weight:700;line-height:1.3}
+ul,ol{list-style:none;padding:0}
+#stage{position:relative;height:100%;min-height:600px;max-height:1100px;overflow:hidden;background:var(--deep);color:#fff}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:crosshair}
+.top{position:absolute;inset:0 0 auto;z-index:3;display:flex;gap:8px;padding:14px clamp(14px,2vw,28px);overflow-x:auto;scrollbar-width:none}
+.pill,.top button,.top a,.seg button{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 17px;background:#16100ed9;color:#fff;font-weight:600;text-decoration:none;border-radius:4px;white-space:nowrap}
+.top a{margin-right:10px}
+.top button:not([aria-current=true]):hover,.top a:hover,.seg button:not([aria-pressed=true]):hover{background:#000}
+.top [aria-current=true],.seg [aria-pressed=true]{background:#fff;color:#16100e}
+.say{position:absolute;z-index:2;left:clamp(16px,2.4vw,36px);bottom:clamp(18px,3vw,34px);max-width:min(560px,calc(100% - 32px));pointer-events:none;text-shadow:0 1px 14px #0009,0 1px 2px #0008}
+.say:before{content:"";position:absolute;z-index:-1;inset:-90px -180px -60px -60px;background:radial-gradient(closest-side,#1009,#1006 55%,#1000)}
+.say button{pointer-events:auto;text-shadow:none}
+h1{font-size:calc(clamp(2.5rem,6vw,4.6rem)*var(--fs));margin-bottom:.16em}
+.say p{font-size:clamp(1.05rem,1.5vw,1.25rem);font-weight:500;line-height:1.35;max-width:36ch;margin-bottom:16px}
+.do{display:flex;flex-wrap:wrap;gap:8px}
+.seg{display:flex;gap:2px}.seg button{border-radius:0;padding:0 14px}.seg button:first-child{border-radius:4px 0 0 4px}.seg button:last-child{border-radius:0 4px 4px 0}
+.do .pill{background:var(--hi);color:var(--onhi)}
+.hud{position:absolute;z-index:2;right:clamp(16px,2.4vw,36px);top:78px;width:190px;font-size:.94rem;font-weight:600;text-shadow:0 1px 3px #000b,0 0 12px #0006;pointer-events:none}
+.hud div{display:grid;grid-template-columns:1fr auto;margin-top:7px}.hud i{grid-column:1/-1;height:6px;background:#0007;margin-top:2px}.hud i:before{content:"";display:block;height:100%;width:var(--v);background:#fff}
+.hud p{margin-top:12px}.hud p b{font-size:1.7rem;font-variant-numeric:tabular-nums;line-height:1.1;display:block}
+.hint{position:absolute;z-index:2;right:clamp(16px,2.4vw,36px);bottom:clamp(18px,3vw,34px);font-size:.94rem;font-weight:500;text-align:right;padding:8px 12px;border-radius:4px;background:#16100ed9;pointer-events:none}
+#stage:has(.gun:not([hidden])) .hud{visibility:hidden}
+#hit{position:absolute;z-index:2;left:50%;top:22%;transform:translateX(-50%);font-weight:700;font-size:1.15rem;text-shadow:0 1px 4px #000c;opacity:0;transition:opacity .4s;pointer-events:none}
+.gun{position:absolute;z-index:4;right:clamp(16px,2.4vw,36px);top:50%;transform:translateY(-50%);width:min(320px,calc(100% - 32px));background:#16100ef0;color:#fff;border-radius:4px;border-top:10px solid var(--r);padding:16px 18px 18px;font-size:.98rem}
+.gun b{display:block;font-size:calc(1.5rem*var(--fs));margin:2px 0 6px}
+.gun li{display:grid;grid-template-columns:78px 1fr 30px;gap:8px;align-items:center;margin-top:5px;font-variant-numeric:tabular-nums}.gun li i{height:8px;background:#fff2}.gun li i:before{content:"";display:block;height:100%;width:var(--v);background:#fff}
+.gun p{margin-top:10px;line-height:1.4}.gun .k{display:flex;gap:8px;margin-top:14px}.gun .k button{min-height:44px;padding:0 14px;background:#fff;color:#16100e;font-weight:600;border-radius:4px}.gun .k button+button{background:#fff2;color:#fff}
+#oops{position:absolute;inset:40% 20px auto;text-align:center;z-index:2}
+.band{padding:clamp(34px,5vw,76px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,80px)}
+.lead{font-size:clamp(1.15rem,1.7vw,1.4rem);line-height:1.45;max-width:46ch}
+.loop li{display:grid;grid-template-columns:minmax(104px,.42fr) 1fr;gap:16px;padding:10px 0;border-top:2px solid color-mix(in srgb,currentColor 24%,transparent)}.loop li:first-child{border:0;padding-top:0}
+.deep{background:var(--deep);color:var(--on)}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,44px);margin-top:28px}
+.st button{text-align:left;display:block;width:100%;padding:14px 0 10px;border-top:8px solid color-mix(in srgb,currentColor 26%,transparent);min-height:44px}.st button[aria-pressed=true]{border-color:currentColor}.st h3{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.deep :focus-visible{outline-color:currentColor}
+.trees{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
+.th{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}.th h2{margin:0}.th button{font-weight:600;text-decoration:underline;text-underline-offset:.2em;min-height:44px}
+.tree{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,64px);gap:30px 12px}
+.tree svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.tree path{fill:none;stroke:color-mix(in srgb,var(--ink) 34%,transparent);stroke-width:3;vector-effect:non-scaling-stroke}.tree path.on{stroke:var(--hi)}
+.tree button{position:relative;background:var(--card);font-weight:600;font-size:clamp(.86rem,1.2vw,1rem);line-height:1.15;padding:6px 8px;border-radius:4px;box-shadow:inset 0 0 0 2px transparent}
+.tree .can{box-shadow:inset 0 0 0 2px var(--hi)}.tree .no{color:color-mix(in srgb,var(--ink) 78%,var(--card))}.tree .on{background:var(--hi);color:var(--onhi)}.tree .sel{outline:3px solid var(--ink);outline-offset:2px}
+.say2{margin-top:18px;min-height:5.2em}.say2 b{font-weight:700}
+.bits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
+.bits p{margin-top:4px}
+.plan{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,80px)}.plan li{padding:9px 0;border-top:2px solid color-mix(in srgb,currentColor 30%,transparent);font-size:1.1rem;font-weight:500}.plan li:first-child{border:0;padding-top:0}
+.cmp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,3vw,44px);margin:28px 0 clamp(34px,5vw,64px)}
+.cmp button{font-weight:700;font-size:1.15rem;text-align:left;min-height:44px;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}.cmp button[aria-current=true]{text-decoration-thickness:4px}
+.cmp dl{display:grid;grid-template-columns:1fr;gap:7px;margin-top:4px}.cmp dt{font-size:.94rem;line-height:1.2}.cmp dd{margin:0;height:9px;background:color-mix(in srgb,currentColor 14%,transparent)}.cmp dd:before{content:"";display:block;height:100%;width:var(--v);background:currentColor}.cmp dd.top5:before{background:var(--hi)}
+.end p+p{margin-top:12px}
+@media(max-width:860px){.two,.trees,.plan,.bits{grid-template-columns:minmax(0,1fr)}.cmp{grid-template-columns:repeat(2,minmax(0,1fr))}.hint{display:none}}
+@media(max-width:560px){.st{grid-template-columns:minmax(0,1fr);gap:6px}.hud{width:132px;top:70px;font-size:.88rem}.hud p b{font-size:1.35rem}.gun{top:auto;bottom:16px;left:16px;right:16px;width:auto;transform:none}#stage:has(.gun:not([hidden])) .say{visibility:hidden}.seg button{padding:0 12px}.tree{column-gap:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body data-g="0">
+<section id="stage" aria-label="Game scene">
+<canvas id="cv" aria-label="First-person view. Drag to look, click to shoot." role="img"></canvas>
+<nav class="top" aria-label="Concepts"><a href="../">Concepts</a><div id="tabs" style="display:contents"></div></nav>
+<div class="hud" id="hud" aria-hidden="true"></div>
+<p id="hit" aria-hidden="true"></p>
+<p id="oops" hidden>This browser could not start the 3D view. The designs are all below.</p>
+<div class="say"><h1 id="name">Blackstrap</h1><p id="line"></p><div class="do"><div class="seg" id="seg" role="group" aria-label="Base stage"></div><button class="pill" id="loot"></button></div></div>
+<p class="hint">Drag to look, click to shoot<br>W A S D to step around</p>
+<div class="gun" id="gun" hidden role="status"></div>
+</section>
+<main id="main"></main>
+<script type="module">
+import { GAMES, PILLARS, RARITY } from './data.js'
+{
+const $ = i => document.getElementById(i), P = 6
+let g = 0, stage = 0, view = null, kills = 0, roll = null, fade
+// What is unlocked in each tree, kept per game while the page is open.
+const own = GAMES.map(() => ({ tech: new Set([0, 1, 4]), skill: new Set([0, 1, 4]) })), sel = { tech: 4, skill: 4 }
+const pts = s => [...s].reduce((a, i) => a + parseInt(GAMES[g].skill[i].cost), 0)
+
+const deal = () => {
+  const k = GAMES[g].guns, pick = a => a[Math.random() * a.length | 0]; let w = Math.random() * 100, r = 0; while ((w -= RARITY[r].w) > 0 && r < 3) r++
+  const frame = Math.random() * 3 | 0, pool = [...k.parts], parts = Array.from({ length: Math.min(3, r + 1) }, () => pool.splice(Math.random() * pool.length | 0, 1)[0]), f = k.frames[frame]
+  const st = [1, 2, 3].map(i => Math.max(5, Math.min(99, Math.round((f[i] + parts.reduce((a, p) => a + p[i], 0)) * (1 + (RARITY[r].m - 1) * .6)))))
+  return { frame, rare: r, scope: parts.some(p => /sight|optic|lens|foresight/i.test(p[0])), name: r === 3 ? pick(k.names) : f[0], kind: f[0], parts, st, perk: r > 1 ? pick(k.perks) : '' }
+}
+const loot = () => {
+  roll = deal(); const r = RARITY[roll.rare]; view?.setGun(roll); view?.open(true)
+  $('gun').style.setProperty('--r', r.c); $('gun').hidden = false
+  $('gun').innerHTML = `${r.n}${roll.rare === 3 ? ' ' + roll.kind.toLowerCase() : ''}<b>${roll.name}</b><ul>${['Damage', 'Fire rate', 'Range'].map((n, i) => `<li>${n}<i style="--v:${roll.st[i]}%"></i>${roll.st[i]}</li>`).join('')}</ul><p>${roll.parts.map(p => p[0]).join(', ')}</p>${roll.perk ? `<p>${roll.perk}.</p>` : ''}<div class="k"><button id="again">Open another</button><button id="shut">Close</button></div>`
+  $('again').onclick = loot; $('shut').onclick = () => { shut(); $('loot').focus() }
+}
+const shut = () => { $('gun').hidden = true; view?.open(false) }
+const setStage = n => { stage = n; view?.setStage(n); document.querySelectorAll('[data-st]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.st === n)) }
+
+const draw = k => {
+  const T = GAMES[g][k], o = own[g][k], el = $(k), left = P - (k === 'skill' ? pts(o) : 0), free = n => n.q.every(i => o.has(i)), afford = n => k === 'tech' || parseInt(n.cost) <= left
+  el.innerHTML = `<svg viewBox="0 0 300 346" preserveAspectRatio="none" aria-hidden="true">${T.flatMap(n => n.q.map(i => { const a = T[i], x = 50 + a.c * 100, y = a.r * 94 + 64, X = 50 + n.c * 100, Y = n.r * 94, m = (a.r === n.r - 1 ? (y + Y) / 2 : Y - 15); return `<path class="${o.has(n.id) && o.has(i) ? 'on' : ''}" d="M${x} ${y}V${m}H${X}V${Y}"/>` })).join('')}</svg>` + T.map(n => `<button style="grid-area:${n.r + 1}/${n.c + 1}" data-n="${n.id}" aria-pressed="${o.has(n.id)}" class="${o.has(n.id) ? 'on' : free(n) && afford(n) ? 'can' : 'no'}${sel[k] === n.id ? ' sel' : ''}">${n.n}</button>`).join('')
+  const n = T[sel[k]], need = n.q.filter(i => !o.has(i)).map(i => T[i].n)
+  $(k + 'say').innerHTML = `<b>${n.n}.</b> ${n.d}<br>${o.has(n.id) ? 'Unlocked. Pick it again to undo.' : need.length ? `Needs ${need.join(' and ')} first.` : afford(n) ? `Costs ${n.cost}.` : 'Not enough points left. Undo something first.'}`
+  if (k === 'skill') $('left').textContent = `${left} of ${P} points left`
+  el.querySelectorAll('button').forEach(b => { b.onclick = () => {
+    const i = +b.dataset.n, q = T[i]; sel[k] = i
+    if (o.has(i)) { o.delete(i); let c = true; while (c) { c = false; for (const j of [...o]) if (!free(T[j])) { o.delete(j); c = true } } } else if (free(q) && afford(q)) o.add(i)
+    draw(k); $(k).querySelector(`[data-n="${i}"]`).focus({ preventScroll: true })
+  } })
+}
+
+const go = (i, push) => {
+  g = i; stage = 0; const G = GAMES[g]; document.body.dataset.g = g; document.title = 'Frontier'; document.querySelector('[name=theme-color]').content = getComputedStyle(document.body).getPropertyValue('--bg').trim()
+  $('name').textContent = G.name; $('line').textContent = G.line; $('loot').textContent = G.chest
+  $('tabs').innerHTML = GAMES.map((q, n) => `<button data-go="${n}" aria-current="${n === g}">${q.name}</button>`).join('')
+  $('seg').innerHTML = G.stages.map((s, n) => `<button data-st="${n}">${s}</button>`).join('')
+  $('hud').innerHTML = G.vitals.map(([n, v]) => `<div>${n}<i style="--v:${v}%"></i></div>`).join('') + `<p><b>${G.ammo}</b>${G.job}</p>`
+  $('main').innerHTML = `
+<section class="band"><div class="in two"><div><h2>${G.lead}</h2><p class="lead">${G.pitch}</p></div><ol class="loop">${G.loop.map(([a, b]) => `<li><h3>${a}</h3><span>${b}</span></li>`).join('')}</ol></div></section>
+<section class="band deep"><div class="in"><div class="two"><h2>Your base</h2><p>${G.base}</p></div><div class="st">${G.stages.map((s, n) => `<div><button data-st="${n}" data-up="1"><h3>${s}</h3></button><p>${G.stageText[n]}</p></div>`).join('')}</div></div></section>
+<section class="band"><div class="in trees"><div><div class="th"><h2>Tech tree</h2><button data-clear="tech">Clear</button></div><div class="tree" id="tech"></div><p class="say2" id="techsay" aria-live="polite"></p></div><div><div class="th"><h2>Skill tree</h2><span id="left"></span><button data-clear="skill">Clear</button></div><div class="tree" id="skill"></div><p class="say2" id="skillsay" aria-live="polite"></p></div></div></section>
+<section class="band" style="padding-top:0"><div class="in bits"><div><h3>Loot</h3><p>${G.loot}</p></div><div><h3>What hunts you</h3><p>${G.threat}</p></div><div><h3>The RPG in it</h3><p>${G.rpg}</p></div></div></section>
+<section class="band deep"><div class="in plan"><div><h2>What to prototype first</h2><ul>${G.slice.map(s => `<li>${s}</li>`).join('')}</ul></div><div><h2>The hard part</h2><p class="lead">${G.hard}</p></div></div></section>
+<section class="band"><div class="in"><h2>The four side by side</h2><p>How much of each game sits on each part, out of five. These are design intentions, not measurements.</p><div class="cmp">${GAMES.map((q, n) => `<div><button data-go="${n}" aria-current="${n === g}">${q.name}</button><dl>${PILLARS.map((p, j) => `<div><dt>${p}</dt><dd class="${q.weight[j] === 5 ? 'top5' : ''}" style="--v:${q.weight[j] * 20}%"><span hidden>${q.weight[j]}</span></dd></div>`).join('')}</dl></div>`).join('')}</div>
+<div class="two end"><div><h2>I would start with End of Steel</h2><p class="lead">The base is always within ten steps, so looting, building, both trees and fighting meet in one place. The world is a strip beside a railway, which keeps what a browser has to draw under control.</p></div><div><p>If looting matters most to you, start with Blackstrap. Its rooms are small and dark, so it is the quickest route to a gun, a chest and a reason to go back down.</p><p>All four can share one engine: movement, shooting, the loot roller, inventory, both trees, grid building and saving. The first prototype pays for most of the second.</p><p>Names are working titles and have not been checked against existing games.</p></div></div></div></section>`
+  for (const k of ['tech', 'skill']) { sel[k] = 4; draw(k) }
+  shut(); roll = { frame: 0, rare: 1, scope: false }; view?.show(g, 0); view?.setGun(roll); setStage(0)
+  if (push) { history.replaceState(null, '', '#' + G.id); document.querySelector(`#tabs [data-go="${g}"]`).scrollIntoView({ block: 'nearest', inline: 'center' }); if (push === 2) scrollTo({ top: 0 }) }
+}
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset
+  if (d.go) { const top = !!b.closest('.cmp'); go(+d.go, top ? 2 : 1); document.querySelector(`#tabs [data-go="${d.go}"]`).focus({ preventScroll: true }) } else if (d.st) { setStage(+d.st); if (d.up) scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }) } else if (d.clear) { own[g][d.clear].clear(); sel[d.clear] = 0; draw(d.clear) } })
+$('loot').onclick = loot; addEventListener('keydown', e => { if (e.key === 'Escape' && !$('gun').hidden) shut() })
+const from = () => Math.max(0, GAMES.findIndex(q => '#' + q.id === location.hash)); addEventListener('hashchange', () => { if (from() !== g) go(from()) })
+go(from())
+try {
+  const { mount } = await import('./stage.js')
+  view = mount($('cv'), { onChest: loot, onHit: down => { if (down) kills++; $('hit').textContent = down ? `Down. ${kills} so far` : 'Hit'; $('hit').style.opacity = 1; clearTimeout(fade); fade = setTimeout(() => { $('hit').style.opacity = 0 }, 700) } })
+  const s = stage; view.show(g, s); view.setGun(roll); setStage(s); self.frontier = view
+} catch (err) { console.error(err); view = null; $('cv').hidden = true; $('oops').hidden = false }
+}
+</script>
+</body>
+</html>
